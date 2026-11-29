@@ -1,0 +1,2 @@
+Tectonic 0.17.0 with an already cached bundle and SOURCE_DATE_EPOCH=1795910400. Two clean builds yielded byte-identical PDFs. No overfull boxes or unresolved references.
+54ec57808e620ab9e151416c1aae117ebe1d7e62ac85baf1322a8e8da3d293b4  paper/main.pdf

@@ -1,0 +1,2 @@
+All four guide selections updated their diagrams and active state in a lightweight DOM test.
+All four 920 × 500 GIF frames decoded.

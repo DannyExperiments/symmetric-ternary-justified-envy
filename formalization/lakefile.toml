@@ -1,0 +1,5 @@
+name = "symmetric_ternary_justified_envy"
+version = "1.0.0"
+defaultTargets = ["Supporting"]
+[[lean_lib]]
+name = "Supporting"

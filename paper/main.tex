@@ -1,0 +1,48 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{7}
+\newtheorem{theorem}{Theorem}
+\title[Symmetric ternary justified envy]{Justified-envy-free partitions for symmetric ternary preferences}
+\begin{document}
+\begin{abstract}
+Every additively separable hedonic game on a multiple of three agents with symmetric pair values in \(\{0,1,2\}\) has a justified-envy-free partition into triples. A lexicographic potential gives a polynomial-time algorithm. This resolves the symmetric ternary existence question of McKay, Cseh and Manlove.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+An agent's utility in a triple is the sum of its values for the other two agents. Agent \(i\) has justified envy of \(j\) if moving to \(j\)'s position would strictly increase \(i\)'s utility and each remaining member of \(j\)'s triple strictly prefers \(i\) to \(j\). McKay, Cseh and Manlove prove existence for binary values, give hardness for ternary values without symmetry, and give hardness for symmetric integer values up to six. They ask whether the latter result extends to symmetric ternary values \cite{mcm}.
+
+\begin{theorem}
+Let \(3n\) agents have symmetric pair values \(w(u,v)\in\{0,1,2\}\). A justified-envy-free partition into triples exists and can be found in polynomial time.
+\end{theorem}
+\begin{proof}
+Let \((H,L,F,S)\) be the lexicographic potential of a partition, where \(H,L\) count internal edges of weight 2 and 1, respectively, \(F\) counts triples whose three edges are positive, and \(S\) counts triples containing a weight-2 edge.
+
+If \(i\) justifiably envies \(j\), they lie in distinct triples, say \((i,a,b)\) and \((j,c,d)\). An agent could not gain by taking the position of a member of its own triple, since its current utility includes the same third-member contribution plus a nonnegative contribution from that member. Symmetry and the envy conditions give
+\[
+w(i,c)>w(j,c),\qquad w(i,d)>w(j,d),\qquad
+w(i,c)+w(i,d)>w(i,a)+w(i,b).
+\]
+Try swapping \(i\) and \(j\), sort \(c,d\) so that \(w(i,c)\ge w(i,d)\), and note that the edges \(ab,cd\) are unchanged and neither deleted edge at \(j\) has weight 2.
+
+If \((w(i,c),w(i,d))=(2,2)\), the two deleted edges at \(i\) have sum at most 3, so at most one of them has weight 2. This swap increases \(H\). If the desired pair is \((1,1)\), both deleted edges at \(j\) are zero and the deleted edges at \(i\) have sum at most 1. The swap either increases \(H\), or preserves \(H\) and increases \(L\).
+
+Now suppose the desired pair is \((2,1)\). If neither deleted edge at \(i\) has weight 2, the swap increases \(H\). Otherwise the old sum is at most 2, so after relabeling \(a,b\) the old pair at \(i\) is \((2,0)\). The old pair at \(j\) is \((w(j,c),0)\), with \(w(j,c)\le1\). Thus the swap cannot decrease either coordinate in lexicographic order. Equality in both \(H,L\) requires \(w(j,c)=1\) and \(w(j,a)=w(j,b)=0\).
+
+Neither old triple then has three positive edges. If \(w(c,d)>0\), the swap creates an all-positive triple and increases \(F\). If \(w(c,d)=0\) and \(w(a,b)=2\), the new triples still have no all-positive triple and separate the two weight-2 edges, increasing \(S\). If \(w(c,d)=0\) and \(w(a,b)<2\), instead use \((i,a,c)\) and \((j,b,d)\). There was exactly one weight-2 edge, whereas \(ia,ic\) now give at least two. Thus every justified envy pair enables a strict increase.
+
+Start with any partition and scan all ordered pairs after each move. Each potential coordinate is an integer between zero and \(3n\), yielding \(O(n^4)\) possible potentials; a scan costs \(O(n^2)\) matrix lookups. The process terminates within a polynomial bound, with no justified envy.
+\end{proof}
+
+\section{A worked tied move}
+Take the six agents \(i,a,b,j,c,d\), with \(ia=ic=2\), \(id=jc=1\), and all other edges zero. In the partition \((i,a,b),(j,c,d)\), \(i\) has utility 2 and would have utility 3 at \(j\)'s position. Both \(c\) and \(d\) strictly prefer \(i\). The simple swap preserves all four potential counts. The replacement \((i,a,c),(j,b,d)\) puts two weight-2 edges in one triple and increases \(H\) from 1 to 2. This is the case where counting simple swaps alone does not give the argument.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

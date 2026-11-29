@@ -1,0 +1,4 @@
+'TernarySwap.doubleTwo' depends on axioms: [propext, Quot.sound]
+'TernarySwap.doubleOne' depends on axioms: [propext, Quot.sound]
+'TernarySwap.mixedSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySwap.mixedTie' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+Fresh out-of-tree Lean 4.30.0 build and direct warnings-as-errors check passed.

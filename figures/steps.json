@@ -1,0 +1,7 @@
+{"title":"Repairing justified envy in triples",
+ "tabs":["Envy","Swap","Tied swap","Stop"],
+ "steps":[
+ ["Start with a justified-envy pair",["Agent i in {i,a,b}","Agent j in {j,c,d}","i wants j's place|c,d both prefer i"],"The desired edges from i to c and d are both positive and strictly exceed j's corresponding edges."],
+ ["Compare internal edge counts",["Swap i and j","Count 2-edges first","Then count 1-edges"],"The cases (2,2) and (1,1) improve the edge counts. The mixed pair (2,1) is the only possible tie."],
+ ["Resolve the mixed tie",["cd positive?|Create a full triple","cd = 0, ab = 2?|Separate heavy edges","Otherwise|Use {i,a,c}, {j,b,d}"],"The tie cases improve the next potential coordinate or create a second weight-2 edge."],
+ ["Strict ascent forces termination",["Finite set of partitions","Lexicographic ascent","No remaining envy"],"Each step increases the four-coordinate potential, whose polynomial range bounds the number of repairs."]]}

@@ -1,0 +1,2 @@
+387,099 exhaustive local cases; 648 needed a non-swap improvement
+2,000 random full algorithms ended at a checked j-envy-free partition

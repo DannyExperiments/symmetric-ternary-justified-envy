@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repairing justified envy in triples</title>
+<style>
+*{box-sizing:border-box}body{background:#efece5;color:#173b39;margin:0;font:18px system-ui,sans-serif}main{max-width:870px;margin:auto;padding:2rem 1.4rem}h1{font:700 clamp(2.2rem,7vw,4.4rem)/1.01 Georgia,serif;margin:0 0 1.1rem}nav{display:flex;flex-wrap:wrap;gap:.5rem}button{font:inherit;color:inherit;background:#fff;border:1px solid #173b39;padding:.45rem .65rem;border-radius:5px}button[aria-pressed=true]{background:#173b39;color:#fff}button:focus-visible{outline:3px solid #a23b23;outline-offset:3px}article{padding:.8rem 0 1rem;border-block:1px solid #88988b;margin:1rem 0}a{color:#173b39}.diagram{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}.diagram span{display:block;background:#fff;border:1px solid #88988b;border-radius:7px;padding:.6rem .7rem;white-space:pre-line}.diagram b{color:#a23b23}
+</style>
+<main>
+<h1>Repairing justified envy in triples</h1>
+<nav aria-label="Proof steps"><button type="button" aria-pressed="true">Envy</button>
+<button type="button" aria-pressed="false">Swap</button>
+<button type="button" aria-pressed="false">Tied swap</button>
+<button type="button" aria-pressed="false">Stop</button></nav>
+<article aria-live="polite">
+<h2>Start with a justified-envy pair</h2><div class="diagram"><span>Agent i in {i,a,b}</span><b aria-hidden='true'>→</b><span>Agent j in {j,c,d}</span><b aria-hidden='true'>→</b><span>i wants j&#x27;s place<br>c,d both prefer i</span></div><p>The desired edges from i to c and d are both positive and strictly exceed j&#x27;s corresponding edges.</p>
+</article>
+<p><a href="../proof/PROOF.md">Read the complete proof</a> · <a href="guide.gif">Animated guide</a></p>
+</main>
+<script>
+const diagrams = [["Start with a justified-envy pair", ["Agent i in {i,a,b}", "Agent j in {j,c,d}", "i wants j's place|c,d both prefer i"], "The desired edges from i to c and d are both positive and strictly exceed j's corresponding edges."], ["Compare internal edge counts", ["Swap i and j", "Count 2-edges first", "Then count 1-edges"], "The cases (2,2) and (1,1) improve the edge counts. The mixed pair (2,1) is the only possible tie."], ["Resolve the mixed tie", ["cd positive?|Create a full triple", "cd = 0, ab = 2?|Separate heavy edges", "Otherwise|Use {i,a,c}, {j,b,d}"], "The tie cases improve the next potential coordinate or create a second weight-2 edge."], ["Strict ascent forces termination", ["Finite set of partitions", "Lexicographic ascent", "No remaining envy"], "Each step increases the four-coordinate potential, whose polynomial range bounds the number of repairs."]];
+const buttons = Array.from(document.querySelectorAll("nav button"));
+const article = document.querySelector("article");
+function render(index) {
+  const [title,nodes,explanation] = diagrams[index];
+  const heading = document.createElement("h2");
+  heading.textContent = title;
+  const box = document.createElement("div");
+  box.className = "diagram";
+  nodes.forEach((node, position) => {
+    if (position > 0) {
+      const arrow = document.createElement("b");
+      arrow.textContent = "→";
+      arrow.setAttribute("aria-hidden", "true");
+      box.append(arrow);
+    }
+    const card = document.createElement("span");
+    card.textContent = node.split("|").join("\n");
+    box.append(card);
+  });
+  const detail = document.createElement("p");
+  detail.textContent = explanation;
+  article.replaceChildren(heading,box,detail);
+  buttons.forEach((button,position) => button.setAttribute("aria-pressed",String(position === index)));
+}
+buttons.forEach((button,index) => button.addEventListener("click",() => render(index)));
+</script>
+</html>

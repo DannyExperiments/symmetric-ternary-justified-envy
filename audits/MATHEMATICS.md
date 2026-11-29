@@ -1,0 +1,9 @@
+# Independent mathematical review — Q3475
+
+**Verdict:** Pass. High confidence for symmetric additive weights in {0,1,2} and strict justified envy.
+
+A same-triple pair cannot give strict envy because deletion of one partner and use of the self weight zero cannot raise utility. For different triples the two strict approvals make both new incident edges at i positive, and each old approved edge at j has weight at most 1. If (2,2) arrives, strict utility gain allows at most one old 2 at i, so H increases. If (1,1) arrives, at most one old 1 at i can vanish and no old 2 does, so either H or L increases. With (2,1) arriving, if an old 2 is present at i the other edge is zero. A tie at both H and L then forces the old edge jc to be 1, jd to be zero and both new edges ja,jb to be zero. These are the exact bottleneck conditions.
+
+In that tie both initial triples lacked full positivity. A positive cd creates a fully positive triple. If cd=0 and ab=2, H,L,F are unchanged and the two 2-edges split across two triples, increasing S. If cd=0 and ab<2, the alternative assignment keeps ia and adds ic in one triple, giving two weight-2 edges against only one previously. The relabeling of a,b to align ia with the old 2-edge is necessary for this last step.
+
+As an independent check, I enumerated all ternary assignments to the twelve unordered edge slots used in the before, swap and alternative configurations, sorting c,d by the i-weights and moving an old 2 at i to a when present. Of 26,973 qualifying assignments, 26,955 increase the lexicographic potential under the simple swap. The alternate reassignment increases the potential for all 18 others. Omitted edges affect neither the envy test nor these configurations. The global potential takes O(n⁴) values, and a full scan costs O(n²). I found no proof defect.

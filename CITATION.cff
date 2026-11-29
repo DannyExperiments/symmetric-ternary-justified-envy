@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript associated with this release."
+title: "Justified-envy-free partitions for symmetric ternary preferences"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
