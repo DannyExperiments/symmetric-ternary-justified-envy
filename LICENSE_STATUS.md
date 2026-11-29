@@ -1,3 +1,3 @@
 # License status
 
-This candidate is private. No public distribution license has been assigned to the candidate materials.
+All rights reserved. This release grants no repository-wide reuse license. Linked sources retain their own terms.

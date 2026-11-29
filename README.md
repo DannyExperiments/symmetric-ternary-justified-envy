@@ -2,6 +2,7 @@
 
 <!-- verification-workflow-badges -->
 [![Repository verification](https://github.com/DannyExperiments/symmetric-ternary-justified-envy/actions/workflows/verify.yml/badge.svg)](https://github.com/DannyExperiments/symmetric-ternary-justified-envy/actions/workflows/verify.yml) [![Finite diagnostic](https://github.com/DannyExperiments/symmetric-ternary-justified-envy/actions/workflows/diagnostics.yml/badge.svg)](https://github.com/DannyExperiments/symmetric-ternary-justified-envy/actions/workflows/diagnostics.yml) [![Partial Lean check](https://github.com/DannyExperiments/symmetric-ternary-justified-envy/actions/workflows/lean.yml/badge.svg)](https://github.com/DannyExperiments/symmetric-ternary-justified-envy/actions/workflows/lean.yml) [![PDF build](https://github.com/DannyExperiments/symmetric-ternary-justified-envy/actions/workflows/pdf.yml/badge.svg)](https://github.com/DannyExperiments/symmetric-ternary-justified-envy/actions/workflows/pdf.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24649932.svg)](https://doi.org/10.5281/zenodo.24649932)
 <!-- /verification-workflow-badges -->
 
 Every symmetric ternary additively separable hedonic game on a multiple of three agents admits a justified-envy-free partition into triples, obtainable in polynomial time. [Original question](https://link.springer.com/article/10.1007/s10458-024-09657-6#Sec5)
@@ -14,7 +15,7 @@ Every symmetric ternary additively separable hedonic game on a multiple of three
 - [Mathematics audit](audits/MATHEMATICS.md) · [Related-work audit](audits/PRIORITY.md)
 - [Reproducibility](REPRODUCIBILITY.md) · [Claims and evidence](CLAIMS_EVIDENCE_MATRIX.md) · [Citation](CITATION.cff)
 
-This private release candidate records catalog Q3475.
+Catalog entry Q3475.
 
 <!-- rotating-coordinate-model -->
 
