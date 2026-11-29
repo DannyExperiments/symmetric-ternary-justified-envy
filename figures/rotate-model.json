@@ -1,0 +1,101 @@
+{
+  "title": "Two weight-two edges meet at the envious agent",
+  "caption": "The two horizontal triangles are the original groups (i,a,b) and (j,c,d). The diagonal joins i to c. In the final tie case, keeping ia and using ic in the new triple (i,a,c) places two weight-two edges together.",
+  "points": [
+    [
+      "i",
+      0,
+      0,
+      1
+    ],
+    [
+      "a",
+      1,
+      0,
+      1
+    ],
+    [
+      "b",
+      0.4,
+      1,
+      1
+    ],
+    [
+      "j",
+      0,
+      0,
+      0
+    ],
+    [
+      "c",
+      1,
+      0,
+      0
+    ],
+    [
+      "d",
+      0.4,
+      1,
+      0
+    ]
+  ],
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      0,
+      4
+    ]
+  ],
+  "axes": [
+    "Layout x",
+    "Layout y",
+    "Original triple"
+  ],
+  "note": "Schematic positions. The highlighted edges have actual weight two; the other drawing edges indicate original membership.",
+  "problem": "Q3475",
+  "legend": [
+    "Original triples",
+    "Weight-2 edges ia, ic"
+  ],
+  "arrows": false,
+  "edgeGroups": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "pointGroups": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    0
+  ]
+}

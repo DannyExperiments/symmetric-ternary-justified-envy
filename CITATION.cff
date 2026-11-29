@@ -4,3 +4,11 @@ title: "Justified-envy-free partitions for symmetric ternary preferences"
 authors:
   - name: "DannyExperiments"
 version: "1.0.0"
+repository-code: "https://github.com/DannyExperiments/symmetric-ternary-justified-envy"
+doi: "10.5281/zenodo.24649932"
+preferred-citation:
+  type: article
+  title: "Justified-envy-free partitions for symmetric ternary preferences"
+  authors:
+    - name: "DannyExperiments"
+  doi: "10.5281/zenodo.24649932"
